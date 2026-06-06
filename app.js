@@ -96,7 +96,7 @@ const PRODUCTS = [
 
 // --- Estado Global da Aplicação ---
 const STATE = {
-    activeCategory: "pias",
+    activeCategory: "todos",
     // Armazena as seleções atuais dos produtos. Estrutura: { [productId]: { selectedColorName, selectedSize } }
     selections: {}
 };
@@ -128,7 +128,9 @@ function renderCatalog() {
     catalogGrid.innerHTML = "";
     
     // Filtra produtos da categoria ativa
-    const filteredProducts = PRODUCTS.filter(p => p.category === STATE.activeCategory);
+    const filteredProducts = STATE.activeCategory === "todos" 
+        ? PRODUCTS 
+        : PRODUCTS.filter(p => p.category === STATE.activeCategory);
     
     if (filteredProducts.length === 0) {
         catalogGrid.innerHTML = `<p class="text-center" style="grid-column: 1/-1; color: var(--text-muted);">Nenhum produto cadastrado nesta categoria no momento.</p>`;
@@ -189,9 +191,7 @@ function renderCatalog() {
                 
                 <button class="btn btn-primary btn-block btn-quote" data-product-id="${product.id}">
                     <span>Solicitar Orçamento</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.907h.003c4.37 0 7.929-3.563 7.928-7.93a7.86 7.86 0 0 0-2.324-5.645zm-5.614 11.233a6.529 6.529 0 0 1-3.295-.898l-.236-.141-2.458.644.655-2.393-.155-.246a6.51 6.51 0 0 1-1.004-3.52c0-3.597 2.935-6.528 6.533-6.528 1.743 0 3.38.68 4.61 1.912a6.51 6.51 0 0 1 1.905 4.621c-.003 3.598-2.939 6.529-6.533 6.529zM11.56 9.42c-.19-.094-1.127-.556-1.301-.62-.174-.063-.3-.094-.426.094-.126.188-.488.62-.6.746-.113.127-.225.14-.415.047-.19-.094-.8-.296-1.524-.942-.563-.502-.942-1.123-1.053-1.312-.11-.19-.012-.292.083-.386.086-.085.19-.22.285-.33.095-.11.127-.188.19-.312.063-.126.031-.235-.015-.33-.046-.093-.426-1.026-.583-1.408-.154-.373-.325-.32-.426-.325-.102-.005-.22-.006-.337-.006a.65.65 0 0 0-.472.22c-.162.18-.62.607-.62 1.48 0 .873.633 1.716.721 1.838.088.122 1.246 1.902 3.018 2.668.42.182.748.29.1.378.422.087.817-.038 1.127-.127.31-.09.633-.367.721-.722.087-.354.087-.658.06-.722-.027-.064-.094-.094-.285-.188z"/>
-                    </svg>
+                    <i class="fa-brands fa-whatsapp"></i>
                 </button>
             </div>
         `;
